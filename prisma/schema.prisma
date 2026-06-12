@@ -1,0 +1,288 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderType {
+  DELIVERY
+  PICKUP
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  OUT_FOR_DELIVERY
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  DEMO_CARD
+  CASH
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id           String  @id @default(cuid())
+  email        String  @unique
+  passwordHash String  @map("password_hash")
+  name         String?
+  phone        String?
+  role         UserRole @default(CUSTOMER)
+
+  customer      Customer?
+  admin         Admin?
+  ordersCreated Order[]              @relation("CreatedBy")
+  statusChanges OrderStatusHistory[] @relation("ChangedBy")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Customer {
+  id        String @id @default(cuid())
+  userId    String @unique @map("user_id")
+  firstName String @map("first_name")
+  lastName  String @map("last_name")
+  phone     String
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  addresses Address[]
+  orders    Order[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("customers")
+}
+
+model Admin {
+  id          String @id @default(cuid())
+  userId      String @unique @map("user_id")
+  displayName String @map("display_name")
+  permissions String @default("FULL")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("admins")
+}
+
+model Address {
+  id            String  @id @default(cuid())
+  customerId    String? @map("customer_id")
+  label         String?
+  line1         String
+  line2         String?
+  city          String
+  state         String
+  postalCode    String  @map("postal_code")
+  deliveryNotes String? @map("delivery_notes")
+
+  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  orders   Order[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("addresses")
+}
+
+model Category {
+  id          String  @id @default(cuid())
+  name        String  @unique
+  slug        String  @unique
+  description String?
+  sortOrder   Int     @default(0) @map("sort_order")
+  isActive    Boolean @default(true) @map("is_active")
+
+  menuItems MenuItem[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("categories")
+}
+
+model MenuItem {
+  id          String  @id @default(cuid())
+  categoryId  String  @map("category_id")
+  name        String
+  slug        String  @unique
+  description String
+  price       Decimal @db.Decimal(10, 2)
+  calories    Int?
+  prepMinutes Int     @default(15) @map("prep_minutes")
+  isFeatured  Boolean @default(false) @map("is_featured")
+  isAvailable Boolean @default(true) @map("is_available")
+
+  category    Category             @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images      MenuItemImage[]
+  ingredients MenuItemIngredient[]
+  orderItems  OrderItem[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("menu_items")
+}
+
+model MenuItemImage {
+  id         String  @id @default(cuid())
+  menuItemId String  @map("menu_item_id")
+  imageUrl   String  @map("image_url")
+  altText    String? @map("alt_text")
+  sortOrder  Int     @default(0) @map("sort_order")
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("menu_item_images")
+}
+
+model Ingredient {
+  id       String  @id @default(cuid())
+  name     String  @unique
+  allergen Boolean @default(false)
+
+  menuItems MenuItemIngredient[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("ingredients")
+}
+
+model MenuItemIngredient {
+  id          String  @id @default(cuid())
+  menuItemId  String  @map("menu_item_id")
+  ingredientId String @map("ingredient_id")
+  quantityNote String? @map("quantity_note")
+
+  menuItem   MenuItem   @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([menuItemId, ingredientId])
+  @@map("menu_item_ingredients")
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique @map("order_number")
+  customerId      String?     @map("customer_id")
+  addressId       String?     @map("address_id")
+  createdByUserId String?     @map("created_by_user_id")
+  orderType       OrderType   @map("order_type")
+  status          OrderStatus @default(PENDING)
+  subtotal        Decimal     @db.Decimal(10, 2)
+  tax             Decimal     @db.Decimal(10, 2)
+  deliveryFee     Decimal     @db.Decimal(10, 2) @map("delivery_fee")
+  total           Decimal     @db.Decimal(10, 2)
+  customerName    String      @map("customer_name")
+  customerEmail   String      @map("customer_email")
+  customerPhone   String      @map("customer_phone")
+  notes           String?
+
+  customer      Customer?            @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  address       Address?             @relation(fields: [addressId], references: [id], onDelete: SetNull)
+  createdByUser User?                @relation("CreatedBy", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  items         OrderItem[]
+  statusHistory OrderStatusHistory[]
+  payment       Payment?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id                  String  @id @default(cuid())
+  orderId             String  @map("order_id")
+  menuItemId          String? @map("menu_item_id")
+  itemName            String  @map("item_name")
+  unitPrice           Decimal @db.Decimal(10, 2) @map("unit_price")
+  quantity            Int
+  specialInstructions String? @map("special_instructions")
+  lineTotal           Decimal @db.Decimal(10, 2) @map("line_total")
+
+  order    Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+
+  @@map("order_items")
+}
+
+model OrderStatusHistory {
+  id              String      @id @default(cuid())
+  orderId         String      @map("order_id")
+  status          OrderStatus
+  note            String?
+  changedByUserId String?     @map("changed_by_user_id")
+
+  order         Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedByUser User? @relation("ChangedBy", fields: [changedByUserId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("order_status_history")
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String        @unique @map("order_id")
+  method            PaymentMethod
+  status            PaymentStatus
+  amount            Decimal       @db.Decimal(10, 2)
+  providerReference String?       @map("provider_reference")
+  paidAt            DateTime?     @map("paid_at")
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("payments")
+}
+
+model RestaurantSettings {
+  id                String  @id @default(cuid())
+  restaurantName    String  @map("restaurant_name")
+  addressLine       String  @map("address_line")
+  phone             String
+  email             String
+  heroImageUrl      String? @map("hero_image_url")
+  taxRate           Decimal @db.Decimal(5, 4) @map("tax_rate")
+  deliveryFee       Decimal @db.Decimal(10, 2) @map("delivery_fee")
+  minimumOrder      Decimal @db.Decimal(10, 2) @map("minimum_order")
+  isOrderingEnabled Boolean @default(true) @map("is_ordering_enabled")
+  openingHoursJson  Json?   @map("opening_hours_json")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("restaurant_settings")
+}

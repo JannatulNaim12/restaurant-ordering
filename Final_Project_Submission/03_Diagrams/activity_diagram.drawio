@@ -1,0 +1,26 @@
+<mxfile host="app.diagrams.net" modified="2026-06-12T00:00:00.000Z" agent="Codex" version="26.0.0" type="device">
+  <diagram id="activity_diagram" name="Activity Diagram">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="s1" value="Start" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e7f5ef;strokeColor=#157f62;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="700" y="140" width="200" height="65" as="geometry"/></mxCell>
+<mxCell id="s2" value="Open Website and Browse Menu" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="590" y="250" width="420" height="75" as="geometry"/></mxCell>
+<mxCell id="s3" value="Select Food Item" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="590" y="370" width="420" height="75" as="geometry"/></mxCell>
+<mxCell id="s4" value="Add Item to Cart" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="590" y="490" width="420" height="75" as="geometry"/></mxCell>
+<mxCell id="s5" value="Review Cart and Checkout" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="590" y="610" width="420" height="75" as="geometry"/></mxCell>
+<mxCell id="d1" value="Valid input?" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#1f4e79;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="1070" y="570" width="220" height="160" as="geometry"/></mxCell>
+<mxCell id="s6" value="Enter Customer, Delivery, and Payment Details" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="500" y="730" width="600" height="75" as="geometry"/></mxCell>
+<mxCell id="s7" value="Order Saved in PostgreSQL" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e7f5ef;strokeColor=#157f62;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="590" y="850" width="420" height="75" as="geometry"/></mxCell>
+<mxCell id="e1" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="s2" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="s3" target="s4"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="s4" target="s5"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="s5" target="d1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" value="Yes" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="d1" target="s6"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="s6" target="s7"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e8" value="No" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="d1" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

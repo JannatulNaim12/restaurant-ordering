@@ -1,0 +1,21 @@
+<mxfile host="app.diagrams.net" modified="2026-06-12T00:00:00.000Z" agent="Codex" version="26.0.0" type="device">
+  <diagram id="system_architecture" name="System Architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="browser" value="Customer/Admin Browser&lt;br&gt;HTML, CSS, JavaScript, Tailwind CSS" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="70" y="240" width="290" height="180" as="geometry"/></mxCell>
+<mxCell id="frontend" value="Frontend Pages&lt;br&gt;Home, Menu, Cart, Checkout, Tracking, Admin" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#d9eaf7;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="470" y="220" width="290" height="230" as="geometry"/></mxCell>
+<mxCell id="api" value="Node.js API Layer&lt;br&gt;Express-style REST endpoints" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#d9eaf7;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="870" y="220" width="290" height="230" as="geometry"/></mxCell>
+<mxCell id="db" value="PostgreSQL Database&lt;br&gt;3NF relational schema" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e7f5ef;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="1270" y="220" width="260" height="230" as="geometry"/></mxCell>
+<mxCell id="admin" value="Admin Workspace&lt;br&gt;Dashboard, Menu, Orders" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="470" y="610" width="290" height="150" as="geometry"/></mxCell>
+<mxCell id="env" value=".env Configuration&lt;br&gt;DATABASE_URL, AUTH_SECRET" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4b5563;fontFamily=Arial;fontSize=16;" vertex="1" parent="1"><mxGeometry x="870" y="610" width="290" height="150" as="geometry"/></mxCell>
+<mxCell id="e1" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="browser" target="frontend"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="frontend" target="api"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="api" target="db"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="env" target="api"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#4b5563;fontFamily=Arial;fontSize=14;" edge="1" parent="1" source="admin" target="frontend"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
