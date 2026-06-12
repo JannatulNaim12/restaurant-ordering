@@ -1,0 +1,9 @@
+.env*
+.next
+.vercel
+node_modules
+*.log
+*.zip
+
+Final_Project_Submission
+tools
